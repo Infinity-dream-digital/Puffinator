@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIOstore — Téléphones, Casques & AirPods</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1A7A4A;
+  --green-light: #2ECC71;
+  --green-dark: #145C37;
+  --green-pale: #E8F5EE;
+  --green-glow: rgba(26,122,74,0.12);
+  --white: #FFFFFF;
+  --off-white: #F7FAF8;
+  --grey-light: #EEF2EF;
+  --grey: #8A9E91;
+  --grey-dark: #4A5E52;
+  --black: #0D1F15;
+  --black-soft: #1C2E22;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #E2E9C0;
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--grey-light);
+  padding: 0 4rem;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -1px;
+}
+.logo span { color: #A7001E; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--grey-dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #A7001E; }
+
+.nav-right { display: flex; align-items: center; gap: 1.2rem; }
+
+.cart-btn {
+  position: relative;
+  background: #A7001E;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.3rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(26,122,74,0.25);
+}
+.cart-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+.cart-count {
+  background: white;
+  color: var(--green);
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  padding: 7rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:linear-gradient(to right, #A7001E 40%, rgba(255, 106, 0, 0.3) 65%, rgba(255, 106, 0, 0) 100%),url("./puff.jpg");
+  background-size:cover;
+  background-position: right center;
+  background-repeat: no-repeat ; ;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(46,204,113,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(46,204,113,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #A7001E;
+  border: 1px solid rgba(46,204,113,0.3);
+  color: var(--green-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  color: white;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #A7001E;
+}
+
+.hero p {
+  color: rgba(255,255,255,0.55);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 480px;
+}
+
+.hero-btns { display: flex; gap: 1rem; }
+
+.btn-hero-primary {
+  background: #1E0F1C;
+  color: white;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 8px 30px rgba(26,122,74,0.4);
+  border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.btn-hero-primary:hover { background: #1E0F1C; transform: translateY(-2px); }
+
+.btn-hero-secondary {
+  background: rgba(255,255,255,0.08);
+  color: white;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+.hero-visual {
+  position: absolute;
+  right: 4rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  z-index: 1;
+}
+
+.hero-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+.hero-pill span { font-size: 1.3rem; }
+.hero-pill strong { color: var(--green-light); }
+
+/* ===== SECTION COMMUNE ===== */
+section { padding: 6rem 4rem; }
+
+.section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #A7001E;
+  margin-bottom: 0.8rem;
+  position: center;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #A7001E;
+  margin-bottom: 0.8rem;
+  line-height: 1.1;
+  position: center;
+}
+
+.section-sub {
+  color: var(--grey);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 3rem;
+}
+#catalogue { background: var(--off-white); }
+
+.filters {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: white;
+  border: 1.5px solid var(--grey-light);
+  color: #A7001E;
+  padding: 0.55rem 1.3rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: #A7001E; color: #1E0F1C; }
+.filter-btn.active {
+  background: #A7001E;
+  border-color: #A7001E;
+  color: white;
+  box-shadow: 0 4px 12px rgba(26,122,74,0.25);
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Puff<span>inator</span></div>
+  <ul class="nav-links">
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#catalogue">Téléphones</a></li>
+    <li><a href="#catalogue">Casques</a></li>
+    <li><a href="#catalogue">AirPods</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Mon panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <h1>La puff<br>que tu mérites</h1>
+    <p>Puff de plusieurs marques de qualité premium. Livraison rapide, prix en FCFA, satisfaction garantie.</p>
+    <div class="hero-btns">
+      <a href="#catalogue" class="btn-hero-primary">Voir le catalogue</a>
+      <a href="#catalogue" class="btn-hero-secondary">Nos offres</a>
+    </div>
+  </div>
+  
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <div class="section-eyebrow">Nos produits</div>
+  <div class="section-title">Catalogue</div>
+  <p class="section-sub">Découvrez notre sélection de puffs haut de gamme, disponibles en livraison rapide.</p>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" onclick="filtrer('tous', this)">Tous</button>
+    <button class="filter-btn" onclick="filtrer('telephone', this)">Haven</button>
+    <button class="filter-btn" onclick="filtrer('casque', this)">Nikbar</button>
+    <button class="filter-btn" onclick="filtrer('airpods', this)">Vozol</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
